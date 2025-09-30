@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nóminas</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+</head>
+<body>
+
+  <!-- capa para contraste del fondo -->
+  <div class="background-overlay"></div>
+
+  <div class="container py-5 maxw-1000">
+    <!-- Header -->
+    <div class="glass p-4 mb-4 text-center shadow-soft">
+      <h1 class="fw-bold m-0">🧾 Nóminas</h1>
+    </div>
+
+    <!-- Acciones -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <a href="{% url 'nomina_create' %}" class="btn-fancy green">
+        <i class="bi bi-plus-lg me-1"></i> Nueva Nómina
+      </a>
+      <a href="{% url 'home' %}" class="btn-fancy gray">
+        <i class="bi bi-house me-1"></i> Volver
+      </a>
+    </div>
+
+    <!-- Tabla -->
+    <div class="table-responsive">
+      <table class="table table-dark table-hover align-middle text-center shadow-soft">
+        <thead class="table-gradient">
+          <tr>
+            <th>Año/Mes</th>
+            <th class="text-end">Total Ingresos</th>
+            <th class="text-end">Total Descuentos</th>
+            <th class="text-end">Neto</th>
+            <th style="min-width: 150px">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for n in object_list %}
+          <tr>
+            <!-- mostramos aniomes con / -->
+            <td>{{ n.aniomes|slice:":4" }}/{{ n.aniomes|slice:"4:" }}</td>
+            <td class="text-end">${{ n.tot_ing|floatformat:2 }}</td>
+            <td class="text-end">${{ n.tot_des|floatformat:2 }}</td>
+            <td class="text-end fw-bold">${{ n.neto|floatformat:2 }}</td>
+            <td>
+              <a href="{% url 'nomina_detail' n.id %}" class="btn btn-sm btn-info me-2" title="Ver">
+                <i class="bi bi-eye"></i>
+              </a>
+              <a href="{% url 'nomina_delete' n.id %}" class="btn btn-sm btn-danger" title="Eliminar"
+                 onclick="return confirm('¿Seguro que deseas eliminar esta nómina?');">
+                <i class="bi bi-trash"></i>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="5" class="text-center text-white-50">No hay nóminas registradas.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</body>
+</html>

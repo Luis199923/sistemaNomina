@@ -1,0 +1,153 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inicio • Sistema de Nómina</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+  <style>
+    /* Ajustes finos solo para este home */
+    .hero-head {
+      background: linear-gradient(135deg, #2c3e50, #1c2833);
+      color: #fff;
+    }
+    .btn-fancy.xl { padding: 18px 36px; font-size: 1.25rem; border-radius: 999px; }
+    .insight {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    /* Ripple súper simple */
+    .btn-fancy { position: relative; overflow: hidden; }
+    .btn-fancy .ripple {
+      position: absolute; border-radius: 50%; transform: scale(0);
+      background: rgba(255,255,255,.35); animation: ripple .6s linear;
+      pointer-events: none;
+    }
+    @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+    /* Estilo especial para el botón Admin */
+    .btn-fancy.purple {
+      background: linear-gradient(135deg, #8e2de2, #4a00e0);
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(78, 0, 224, .5);
+    }
+    .btn-fancy.purple:hover {
+      background: linear-gradient(135deg, #9d4edd, #3a0ca3);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(78, 0, 224, .7);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- capa para contraste del fondo -->
+  <div class="background-overlay"></div>
+
+  <div class="container py-5 maxw-1000">
+
+    <!-- Hero / encabezado -->
+    <div class="glass overflow-hidden shadow-soft mb-4">
+      <div class="hero-head p-4 text-center">
+        <h1 class="fw-bold m-0">Bienvenido al Sistema de Nómina</h1>
+      </div>
+
+      <!-- CTA botones -->
+      <div class="p-4 p-md-5 text-center">
+        <div class="d-flex flex-column flex-md-row justify-content-center gap-3">
+          <a href="{% url 'empleado_list' %}" class="btn-fancy green xl cta-btn">
+            <i class="bi bi-people-fill me-2"></i> Ver Empleados
+          </a>
+          <a href="{% url 'nomina_list' %}" class="btn-fancy blue xl cta-btn">
+            <i class="bi bi-receipt me-2"></i> Ver Nóminas
+          </a>
+          <a href="{% url 'admin:index' %}" target="_blank" class="btn-fancy purple xl cta-btn">
+            👑 Panel Admin
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Insights rápidos -->
+    <div class="row g-3 mb-4">
+      <div class="col-12 col-md-4">
+        <div class="insight text-center">
+          <div class="text-white-50 small">Total Empleados</div>
+          <div class="display-6 fw-bold">{{ total_empleados }}</div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="insight text-center">
+          <div class="text-white-50 small">Total Nóminas</div>
+          <div class="display-6 fw-bold">{{ total_nominas }}</div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4">
+        <div class="insight text-center">
+          <div class="text-white-50 small">Último Neto</div>
+          <div class="display-6 fw-bold">
+            {% if ultima_nomina %}${{ ultima_nomina.neto|floatformat:2 }}{% else %}—{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resumen de última nómina (opcional) -->
+    {% if ultima_nomina %}
+    <div class="glass p-4 shadow-soft">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <h5 class="m-0">
+          🧾 Última Nómina:
+          <span class="text-warning">{{ ultima_nomina.aniomes|slice:":4" }}/{{ ultima_nomina.aniomes|slice:"4:" }}</span>
+        </h5>
+        <a href="{% url 'nomina_detail' ultima_nomina.id %}" class="btn-fancy sm blue">
+          <i class="bi bi-eye me-1"></i> Ver detalle
+        </a>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-dark table-hover align-middle text-center mb-0">
+          <thead class="table-gradient">
+            <tr>
+              <th>Ingresos</th>
+              <th>Descuentos</th>
+              <th>Neto</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-end">${{ ultima_nomina.tot_ing|floatformat:2 }}</td>
+              <td class="text-end">${{ ultima_nomina.tot_des|floatformat:2 }}</td>
+              <td class="text-end fw-bold">${{ ultima_nomina.neto|floatformat:2 }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <script>
+    // Ripple en botones .cta-btn
+    document.querySelectorAll('.cta-btn').forEach(btn => {
+      btn.addEventListener('click', function (e) {
+        const circle = document.createElement('span');
+        const size = Math.max(this.clientWidth, this.clientHeight);
+        const rect = this.getBoundingClientRect();
+        circle.style.width = circle.style.height = size + 'px';
+        circle.style.left = (e.clientX - rect.left - size / 2) + 'px';
+        circle.style.top = (e.clientY - rect.top - size / 2) + 'px';
+        circle.classList.add('ripple');
+        this.appendChild(circle);
+        setTimeout(() => circle.remove(), 600);
+      });
+    });
+  </script>
+</body>
+</html>

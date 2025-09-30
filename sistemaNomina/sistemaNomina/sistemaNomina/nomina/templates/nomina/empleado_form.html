@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Formulario Empleado</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+</head>
+<body>
+
+  <div class="background-overlay"></div>
+
+  <div class="container py-5 maxw-700">
+    <!-- Encabezado -->
+    <div class="glass p-4 mb-4 text-center shadow-soft">
+      <h1 class="fw-bold m-0">
+        <i class="bi bi-person-badge me-2"></i>Formulario Empleado
+      </h1>
+    </div>
+
+    <!-- Formulario -->
+    <div class="glass p-4 shadow-soft">
+      <form method="post" class="nice-form" novalidate>
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <!-- Render rápido con buen estilo -->
+        {{ form.as_p }}
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+  <button class="btn-fancy blue sm" type="submit">
+    <i class="bi bi-check2-circle me-1"></i> Guardar
+  </button>
+  <a href="{% url 'empleado_list' %}" class="btn-fancy gray sm">
+    <i class="bi bi-x-circle me-1"></i> Cancelar
+  </a>
+</div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ajustes rápidos de validación/placeholder -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const ced = document.querySelector('input[name="cedula"]');
+      if (ced) {
+        ced.setAttribute('inputmode', 'numeric');
+        ced.setAttribute('pattern', '\\d{10}');
+        ced.placeholder = '10 dígitos';
+        ced.title = 'Ingrese 10 dígitos';
+      }
+      const sueldo = document.querySelector('input[name="sueldo"]');
+      if (sueldo) {
+        sueldo.setAttribute('min', '0');
+        sueldo.setAttribute('step', '0.01');
+        sueldo.placeholder = '0.00';
+      }
+      const nombre = document.querySelector('input[name="nombre"]');
+      if (nombre) nombre.placeholder = 'Nombres y apellidos';
+
+      const dep = document.querySelector('input[name="departamento"], select[name="departamento"]');
+      if (dep && !dep.placeholder) dep.placeholder = 'Ej.: Sistemas';
+
+      const cargo = document.querySelector('input[name="cargo"]');
+      if (cargo) cargo.placeholder = 'Ej.: Desarrollador';
+    });
+  </script>
+</body>
+</html>

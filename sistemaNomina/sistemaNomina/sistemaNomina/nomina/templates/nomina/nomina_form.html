@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Crear Nueva Nómina</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+</head>
+<body>
+
+  <div class="background-overlay"></div>
+
+  <div class="container py-5 maxw-700">
+    <!-- Encabezado -->
+    <div class="glass p-4 mb-4 text-center shadow-soft">
+      <h1 class="fw-bold m-0">
+        <i class="bi bi-receipt me-2"></i>Crear Nueva Nómina
+      </h1>
+    </div>
+
+    <!-- Formulario -->
+    <div class="glass p-4 shadow-soft">
+      <form method="post" class="nice-form" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <!-- Si tu form tiene un solo campo 'aniomes', esto lo viste bonito -->
+        <p>
+          <label for="id_aniomes">Año/Mes (AAAAMM):</label>
+          {{ form.aniomes }}
+          <small class="helptext">Ejemplo: <strong>202501</strong> para enero 2025.</small>
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+          <button type="submit" class="btn-fancy blue sm">
+            <i class="bi bi-check2-circle me-1"></i> Crear
+          </button>
+          <a href="{% url 'nomina_list' %}" class="btn-fancy gray sm">
+            <i class="bi bi-x-circle me-1"></i> Cancelar
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mejora de UX: validación y placeholder -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const aym = document.querySelector('#id_aniomes');
+      if (aym) {
+        aym.setAttribute('inputmode', 'numeric');
+        aym.setAttribute('maxlength', '6');
+        aym.setAttribute('pattern', '^(19|20)\\d{2}(0[1-9]|1[0-2])$'); // AAAAMM válido
+        aym.placeholder = 'AAAAMM (p.ej. 202501)';
+        aym.title = 'Formato AAAAMM. Ej.: 202501';
+      }
+    });
+  </script>
+</body>
+</html>

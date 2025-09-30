@@ -1,0 +1,212 @@
+/* ===========================
+   BASE / FONDO
+=========================== */
+:root{
+  --green-a: #28a745;
+  --green-b: #218838;
+  --blue-a:  #007bff;
+  --blue-b:  #0056b3;
+  --gray-a:  #6c757d;
+  --gray-b:  #495057;
+  --thead-a: #2c3e50;
+  --thead-b: #1c2833;
+}
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-image: url("../img/fondo4.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+}
+
+/* Si quieres fijar el fondo al scroll, descomenta:
+body { background-attachment: fixed; }
+*/
+
+/* Capa sutil para mejorar contraste general */
+.background-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.25);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Contenedor centrado rápido */
+.page-center {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Tarjeta tipo “glass” */
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* ===========================
+   BOTONES FANCY
+=========================== */
+.btn-fancy {
+  display: inline-block;
+  padding: 14px 32px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 50px;
+  text-decoration: none;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+  will-change: transform, box-shadow;
+}
+.btn-fancy::before {
+  content: "";
+  position: absolute; inset: 0;
+  left: -100%;
+  background: linear-gradient(to right, transparent 0%, rgba(255,255,255,.25) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left .6s ease;
+}
+.btn-fancy:hover::before { left: 100%; }
+.btn-fancy:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(0,0,0,.45);
+  filter: saturate(1.1);
+}
+
+/* Variantes */
+.btn-fancy.green { background: linear-gradient(135deg, var(--green-a), var(--green-b)); }
+.btn-fancy.blue  { background: linear-gradient(135deg, var(--blue-a),  var(--blue-b));  }
+.btn-fancy.gray  { background: linear-gradient(135deg, var(--gray-a),  var(--gray-b));  }
+
+/* Tamaño compacto para acciones en tablas */
+.btn-fancy.sm { padding: 8px 20px; font-size: 1rem; border-radius: 30px; }
+
+/* ===========================
+   TABLAS
+=========================== */
+.table {
+  margin: 0 auto;                 /* centrada */
+  border-radius: 12px;
+  overflow: hidden;               /* mantiene bordes redondeados */
+  background: rgba(15, 23, 42, 0.25); /* leve glass */
+}
+.table td, .table th {
+  padding-top: .9rem;
+  padding-bottom: .9rem;
+  vertical-align: middle;
+}
+
+/* Encabezado con degradado elegante */
+.table-gradient th {
+  background: linear-gradient(135deg, var(--thead-a), var(--thead-b));
+  color: #fff;
+  text-align: center;
+  font-size: 1rem;
+  letter-spacing: .5px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Hover de filas */
+.table.table-dark tbody tr:hover {
+  background-color: rgba(255,255,255,0.06);
+}
+
+/* Estado vacío: legible en oscuro */
+.empty-cell {
+  padding: 2.2rem 1rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+.empty-text {
+  color: #e5e7eb;
+  font-weight: 600;
+  letter-spacing: .2px;
+  opacity: .95;
+}
+.table-dark .empty-row:hover { background: rgba(255,255,255,0.06); }
+
+/* Alineación numérica a la derecha cuando uses .text-end */
+.text-end { text-align: right !important; }
+
+/* ===========================
+   FORMULARIOS BONITOS
+=========================== */
+.maxw-700  { max-width: 700px;  width: 100%; }
+.maxw-900  { max-width: 900px;  width: 100%; }
+.maxw-1000 { max-width: 1000px; width: 100%; }
+
+.nice-form p { margin-bottom: 1rem; }
+.nice-form label {
+  display: block;
+  color: #e5e7eb;
+  font-weight: 600;
+  margin-bottom: .35rem;
+}
+.nice-form input,
+.nice-form select,
+.nice-form textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.20);
+  color: #fff;
+  border-radius: 10px;
+  padding: .75rem 1rem;
+  outline: none;
+  transition: border .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.nice-form input::placeholder,
+.nice-form textarea::placeholder { color: #cbd5e1; opacity: .8; }
+
+.nice-form input:focus,
+.nice-form select:focus,
+.nice-form textarea:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 .2rem rgba(96,165,250,.25);
+  background: rgba(255,255,255,0.12);
+}
+
+/* SELECTS legibles (opciones visibles al desplegar) */
+select, .nice-form select {
+  background-color: rgba(0,0,0,0.6);   /* fondo del cuadro */
+  color: #fff;                         /* texto visible */
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 8px;
+  padding: 8px 12px;
+  width: 100%;
+}
+select option {
+  background-color: #1c1c1c;          /* fondo del menú */
+  color: #fff;
+}
+select option:checked,
+select option:hover {
+  background-color: #007bff;          /* resaltado azul */
+  color: #fff;
+}
+
+/* Errores/ayuda de Django */
+.nice-form .errorlist { margin: .25rem 0 .5rem; color: #ffb4b4; }
+.nice-form .helptext { display:block; margin-top:.25rem; color:#cbd5e1; font-size:.9rem; }
+
+.btn-fancy.purple {
+  background: linear-gradient(135deg, #8e2de2, #4a00e0);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(78, 0, 224, .5);
+}
+.btn-fancy.purple:hover {
+  background: linear-gradient(135deg, #9d4edd, #3a0ca3);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(78, 0, 224, .7);
+}
